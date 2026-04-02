@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Checkout - Grupp 10</title>
+    <link rel="icon" type="image/x-icon" href="cart.ico" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module" src="./js/checkout.js" defer></script>
+  </head>
+  <body class="min-h-screen bg-amber-50 text-gray-900">
+    <header class="sticky top-0 z-40 border-b-4 border-black bg-yellow-300">
+      <div
+        class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8"
+      >
+        <div>
+          <a href="./index.html" class="block">
+            <h1 class="text-3xl font-black tracking-tight text-red-600">
+              Grupp 10s webbshop
+            </h1>
+          </a>
+          <p class="mt-1 text-sm font-medium text-gray-800">
+            Säljer allt viktigt DU behöver!
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a
+            href="./index.html"
+            class="inline-flex items-center rounded-2xl border-4 border-black bg-white px-4 py-2 text-sm font-bold text-black shadow-[4px_4px_0_0_#000] transition hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none"
+          >
+            ← Tillbaka
+          </a>
+
+          <a
+            id="checkout-link"
+            href="./checkout.html"
+            class="inline-flex items-center rounded-2xl border-4 border-black bg-white px-4 py-2 text-sm font-bold text-black shadow-[4px_4px_0_0_#000]"
+          >
+            Kundvagn
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <section
+        class="rounded-3xl border-4 border-black bg-white p-6 shadow-[8px_8px_0_0_#000]"
+      >
+        <div class="grid gap-8 lg:grid-cols-2">
+          <div>
+            <h2 class="text-2xl font-black text-blue-600">Din kundvagn</h2>
+            <div id="checkout-product" class="mt-4"></div>
+          </div>
+
+          <div>
+            <h2 class="text-2xl font-black text-red-600">Dina uppgifter</h2>
+
+            <form
+              id="checkout-form"
+              novalidate
+              class="mt-4 flex flex-col gap-4"
+            >
+              <div>
+                <label for="name" class="mb-2 block text-sm font-black">
+                  Namn
+                </label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  class="w-full rounded-2xl border-4 border-black bg-yellow-100 px-4 py-3 font-medium outline-none"
+                />
+                <p
+                  id="name-error"
+                  class="mt-2 min-h-6 text-sm font-bold text-red-600"
+                ></p>
+              </div>
+
+              <div>
+                <label for="email" class="mb-2 block text-sm font-black">
+                  E-post
+                </label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  class="w-full rounded-2xl border-4 border-black bg-blue-100 px-4 py-3 font-medium outline-none"
+                />
+                <p
+                  id="email-error"
+                  class="mt-2 min-h-6 text-sm font-bold text-red-600"
+                ></p>
+              </div>
+
+              <div>
+                <label for="phone" class="mb-2 block text-sm font-black">
+                  Telefonnummer
+                </label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  class="w-full rounded-2xl border-4 border-black bg-yellow-100 px-4 py-3 font-medium outline-none"
+                />
+                <p
+                  id="phone-error"
+                  class="mt-2 min-h-6 text-sm font-bold text-red-600"
+                ></p>
+              </div>
+
+              <div>
+                <label for="street" class="mb-2 block text-sm font-black">
+                  Gatuadress
+                </label>
+                <input
+                  id="street"
+                  name="street"
+                  type="text"
+                  class="w-full rounded-2xl border-4 border-black bg-blue-100 px-4 py-3 font-medium outline-none"
+                />
+                <p
+                  id="street-error"
+                  class="mt-2 min-h-6 text-sm font-bold text-red-600"
+                ></p>
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    for="postal-code"
+                    class="mb-2 block text-sm font-black"
+                  >
+                    Postnummer
+                  </label>
+                  <input
+                    id="postal-code"
+                    name="postalCode"
+                    type="text"
+                    class="w-full rounded-2xl border-4 border-black bg-yellow-100 px-4 py-3 font-medium outline-none"
+                  />
+                  <p
+                    id="postal-code-error"
+                    class="mt-2 min-h-6 text-sm font-bold text-red-600"
+                  ></p>
+                </div>
+
+                <div>
+                  <label for="city" class="mb-2 block text-sm font-black">
+                    Ort
+                  </label>
+                  <input
+                    id="city"
+                    name="city"
+                    type="text"
+                    class="w-full rounded-2xl border-4 border-black bg-blue-100 px-4 py-3 font-medium outline-none"
+                  />
+                  <p
+                    id="city-error"
+                    class="mt-2 min-h-6 text-sm font-bold text-red-600"
+                  ></p>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="inline-flex w-fit items-center rounded-2xl border-4 border-black bg-green-500 px-5 py-3 text-sm font-black text-white shadow-[4px_4px_0_0_#000] transition hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none"
+              >
+                Slutför köp
+              </button>
+            </form>
+
+            <p id="form-message" class="mt-4"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
